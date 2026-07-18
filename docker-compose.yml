@@ -1,0 +1,50 @@
+services:
+  mongodb:
+    image: mongo:6.0.8
+    container_name: assetsphere-mongodb
+    ports:
+      - '27018:27017'
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: assetsphere
+    networks:
+      - assetsphere-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: assetsphere-redis
+    ports:
+      - '6380:6379'
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - assetsphere-network
+
+  api-dev:
+    image: node:20
+    container_name: assetsphere-api-dev
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @assetsphere/api dev"
+    ports:
+      - '5001:5000'
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/assetsphere
+      MONGODB_DB: assetsphere
+    depends_on:
+      - mongodb
+    networks:
+      - assetsphere-network
+
+volumes:
+  mongodb_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  assetsphere-network:
+    driver: bridge

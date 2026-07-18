@@ -1,0 +1,16 @@
+{
+  "extends": "@assetsphere/config/tsconfig.node.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "../..",
+    "baseUrl": "../..",
+    "paths": {
+      "@assetsphere/shared": ["packages/shared/src/index.ts"],
+      "@assetsphere/types": ["packages/types/src/index.ts"],
+      "@assetsphere/auth": ["packages/auth/src/index.ts"],
+      "@assetsphere/database": ["packages/database/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"]
+}

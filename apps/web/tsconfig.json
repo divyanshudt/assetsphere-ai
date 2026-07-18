@@ -1,0 +1,12 @@
+{
+  "extends": "@assetsphere/config/tsconfig.react.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@assetsphere/shared": ["../../packages/shared/src/index.ts"],
+      "@assetsphere/types": ["../../packages/types/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*"]
+}

@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@assetsphere/ui/*": ["packages/ui/src/*"],
+      "@assetsphere/config/*": ["packages/config/*"],
+      "@assetsphere/types/*": ["packages/types/src/*"],
+      "@assetsphere/auth/*": ["packages/auth/src/*"],
+      "@assetsphere/utils/*": ["packages/utils/src/*"],
+      "@assetsphere/database/*": ["packages/database/src/*"],
+      "@assetsphere/shared/*": ["packages/shared/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}
