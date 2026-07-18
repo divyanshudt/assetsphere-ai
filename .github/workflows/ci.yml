@@ -10,10 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # corepack enable MUST run before setup-node, since setup-node's
+      # cache: pnpm option needs the `pnpm` binary on PATH to resolve the cache.
+      - run: corepack enable
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - run: corepack enable
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: pnpm --filter @assetsphere/api test
